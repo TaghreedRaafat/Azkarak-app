@@ -1,0 +1,164 @@
+/* ==========================================
+   Weekly Tracker Styles (css/weekly.css)
+   ========================================== */
+
+.weekly-header {
+    max-width: 1200px;
+    margin: 30px auto 20px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.week-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.week-navigation h2 {
+    color: #14532d;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.nav-btn {
+    background: #f0fdf4;
+    color: #14532d;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-btn:hover {
+    background: #14532d;
+    color: white;
+}
+
+.week-summary-card {
+    background: linear-gradient(135deg, #14532d, #166534);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(20, 83, 45, 0.2);
+}
+
+.week-summary-card strong {
+    font-size: 1.8rem;
+    color: #86efac;
+}
+
+/* Grid Layout */
+.weekly-container {
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.day-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    border: 2px solid transparent;
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.day-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.day-card.is-today {
+    border-color: #14532d;
+    background: #fcfdfc;
+}
+
+.day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.day-title h3 {
+    font-size: 1.2rem;
+    color: #222;
+}
+
+.day-title span {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.day-badge {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #14532d;
+    background: #f0fdf4;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.day-progress-bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.day-progress-fill {
+    height: 100%;
+    background: #14532d;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.edit-day-btn {
+    width: 100%;
+    padding: 10px;
+    background: #f8faf8;
+    border: 1px solid #e2e8f0;
+    color: #333;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.edit-day-btn:hover {
+    background: #14532d;
+    color: white;
+    border-color: #14532d;
+}

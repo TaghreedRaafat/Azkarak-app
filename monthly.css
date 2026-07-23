@@ -1,0 +1,63 @@
+/* Month View Styling */
+.month-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.month-days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+}
+
+.month-day-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #eee;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.month-day-card:hover {
+    transform: translateY(-3px);
+}
+
+.month-day-card.is-today {
+    border: 2px solid #2ecc71;
+    background-color: #f0fff4;
+}
+
+.month-card-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.score-circle {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin: 5px 0;
+}
+
+.score-circle.high { color: #2ecc71; }
+.score-circle.med { color: #f39c12; }
+.score-circle.low { color: #e74c3c; }
+
+.edit-btn-mini {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+.edit-btn-mini:hover { color: #333; }

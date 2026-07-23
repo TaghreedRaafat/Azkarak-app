@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أذكار الصباح</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Cairo', sans-serif; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #237991 100%, #0f172a 0%);
+            color: white; padding: 24px 30px; border-radius: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.15);
+            flex-wrap: wrap; gap: 15px;
+        }
+        .dashboard-title h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 5px; }
+        .dashboard-title p { font-size: 0.9rem; color: #93c5fd; font-weight: 600; margin: 0; }
+        .progress-indicator {
+            background: rgba(255, 255, 255, 0.12); padding: 12px 22px;
+            border-radius: 40px; font-size: 1.1rem; font-weight: 800;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dhikr-card {
+            background-color: #ffffff; margin-bottom: 14px; padding: 20px;
+            border-radius: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0; display: flex; align-items: flex-start;
+            gap: 18px; transition: all 0.25s ease; position: relative;
+        }
+        .dhikr-card.checked-card { background-color: #eff6ff; border-color: #93c5fd; }
+        .dhikr-card.checked-card::before {
+            content: ''; position: absolute; right: 0; top: 0; height: 100%; width: 5px; background-color: #3b82f6;
+        }
+        .dhikr-card input[type="checkbox"] {
+            width: 26px; height: 26px; accent-color: #237991;
+            cursor: pointer; margin-top: 3px; flex-shrink: 0;
+        }
+        .dhikr-content { flex-grow: 1; }
+        .dhikr-text { font-size: 1.05rem; font-weight: 700; color: #1e293b; line-height: 1.8; margin-bottom: 12px; }
+        
+        .dhikr-footer-flex {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .dhikr-count-badge {
+            background-color: #f1f5f9; color: #475569; padding: 4px 12px;
+            border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+            border: 1px solid #e2e8f0; display: inline-block;
+        }
+        .dhikr-card.checked-card .dhikr-count-badge {
+            background-color: #dbeafe; color: #237991; border-color: #bfdbfe;
+        }
+
+        .counter-box {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px 12px;
+            border-radius: 25px;
+        }
+        .counter-btn {
+            background: #237991; color: white; border: none; width: 26px; height: 26px;
+            border-radius: 50%; font-weight: bold; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; transition: background 0.2s;
+        }
+        .counter-btn:hover { background: #0f172a; }
+        .counter-display { font-weight: 800; font-size: 0.95rem; color: #1e293b; min-width: 35px; text-align: center; }
+
+        .save-section { text-align: center; margin: 30px 0; }
+        #saveBtn {
+            background: linear-gradient(135deg, #237991, #0f172a); color: #ffffff;
+            border: none; padding: 14px 40px; font-size: 1.1rem; font-weight: 800;
+            border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+            transition: all 0.3s ease;
+        }
+        #saveBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30, 58, 138, 0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="main-header" style="margin-bottom: 20px;">
+            <h1><i class="fa-solid fa-sun"></i> أذكار الصباح</h1>
+            <nav class="nav-links">
+                <a href="./index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="./daily.html"><i class="fa-solid fa-calendar-day"></i> اليومي</a>
+                                    <a href="ayatalkursi.html" style="text-decoration: none; color: inherit;">
+    آية الكرسى: (اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...) [مرة واحدة]
+</a>
+
+            </nav>
+        </header>
+
+        <div class="dashboard-header">
+            <div class="dashboard-title">
+                <h2><i class="fa-solid fa-award"></i> ورد الصباح</h2>
+                <p id="currentDateText">جاري تحميل التاريخ...</p>
+            </div>
+            <div class="progress-indicator">
+                <span id="scoreText">0 / 23 (0%)</span>
+            </div>
+        </div>
+
+        <div id="adhkarListContainer"></div>
+
+        <div class="save-section">
+            <button id="saveBtn" onclick="saveSabahAdhkar()">حفظ التقدم</button>
+        </div>
+    </div>
+
+    <script>
+        const sabahAdhkarData = [
+            "آية الكرسى: (اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...) [مرة واحدة]",
+
+            "سورة الإخلاص: (قُلْ هُوَ اللَّهُ أَحَدٌ...) [3 مرات]",
+            "سورة الفلق: (قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ...) [3 مرات]",
+            "سورة الناس: (قُلْ أَعُوذُ بِرَبِّ النَّاسِ...) [3 مرات]",
+            "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير [مرة واحدة]",
+            "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا وبك نموت وإليك النشور [مرة واحدة]",
+            "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت [مرة واحدة]",
+            "أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فانه لا يغفر الذنوب إلا أنت [مرة واحدة]",
+            "اللهم إني أصبحت أشهُدك وأشهُد حملة عرشك، وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك [4 مرات]",
+            "اللهم صلِّ على سيدنا محمد وعلى آل سيدنا محمد [10 مرات]",
+            "اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر [مرة واحدة]",
+            "حسبِيَ اللَّهُ لا إلهَ إلَّا هو عليه توكلتُ وهو ربُّ العرشِ العظيمِ [7 مرات]",
+            "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم [3 مرات]",
+            "اللهم إني أعوذ بك من الهم والحزن، وأعوذ بك من العجز والكسل، وأعوذ بك من الجبن والبخل، وأعوذ بك من غلبة الدين وقهر الرجال [مرة واحدة]",
+            "اللهم إني أسألك العافية في الدنيا والآخرة [مرة واحدة]",
+            "اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي [مرة واحدة]",
+            "اللهم استر عوراتي وآمن روعاتي [مرة واحدة]",
+            "اللهم احفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي وأعوذ بعظمتك أن أغتال من تحتي [مرة واحدة]",
+            "اللهم عالم الغيب والشهادة فاطر السماوات والأرض رب كل شيء ومليكه، أشهد أن لا إله إلا أنت [مرة واحدة]",
+            "أعوذ بك من شر نفسي ومن شر الشيطان وشركه وأن أقتري على نفسي سوءاً أو أجره إلى مسلم [مرة واحدة]",
+            "يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين [مرة واحدة]",
+            "أصبحنا على فطرة الإسلام وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم [مرة واحدة]",
+            "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير [100 مرة]"
+        ];
+
+        function extractRequiredCount(text) {
+            if (text.includes('مرة واحدة')) return 1;
+            if (text.includes('100 مرة')) return 100;
+            
+            const match = text.match(/\[.*?(\d+)\s*مرات.*?\]/) || text.match(/(\d+)\s*مرات/);
+            return match ? parseInt(match[1]) : 1;
+        }
+
+        function getTargetDateKey() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const dateParam = urlParams.get('date');
+            if (dateParam) return dateParam;
+            
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        const currentSelectedDate = getTargetDateKey();
+        const STORAGE_KEY = `sabah_adhkar_${currentSelectedDate}`;
+
+        function initPage() {
+            try {
+                const dateObj = new Date(currentSelectedDate);
+                const formattedDate = dateObj.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('currentDateText').innerText = `تاريخ اليوم: ${formattedDate}`;
+            } catch (e) {
+                document.getElementById('currentDateText').innerText = currentSelectedDate;
+            }
+
+            const container = document.getElementById('adhkarListContainer');
+            container.innerHTML = '';
+            
+            const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+
+            sabahAdhkarData.forEach((text, index) => {
+                const reqCount = extractRequiredCount(text);
+                const itemData = savedData[index] || { count: 0, checked: false };
+                
+                const card = document.createElement('div');
+                card.className = `dhikr-card ${itemData.checked ? 'checked-card' : ''}`;
+                card.id = `card-${index}`;
+                
+                let counterHtml = '';
+                if (reqCount > 1) {
+                    counterHtml = `
+                        <div class="counter-box">
+                            <button type="button" class="counter-btn" onclick="decrementCount(${index}, ${reqCount})">-</button>
+                            <span id="counter-val-${index}" class="counter-display">${itemData.count} / ${reqCount}</span>
+                            <button type="button" class="counter-btn" onclick="incrementCount(${index}, ${reqCount})">+</button>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <input type="checkbox" class="dhikr-check" data-index="${index}" ${itemData.checked ? 'checked' : ''} onchange="updateCardState(${index})">
+                    <div class="dhikr-content">
+                        <div class="dhikr-text">${text}</div>
+                        <div class="dhikr-footer-flex">
+                            <span class="dhikr-count-badge">الذكر #${index + 1}</span>
+                            ${counterHtml}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            calculateScore();
+        }
+
+        function incrementCount(index, reqCount) {
+            const countDisplay = document.getElementById(`counter-val-${index}`);
+            const checkbox = document.querySelector(`[data-index="${index}"]`);
+            if (!countDisplay) return;
+            
+            let parts = countDisplay.innerText.split(' / ');
+            let current = parseInt(parts[0]) || 0;
+
+            if (current < reqCount) {
+                current++;
+                countDisplay.innerText = `${current} / ${reqCount}`;
+                
+                if (current === reqCount) {
+                    checkbox.checked = true;
+                    updateCardState(index);
+                }
+            }
+        }
+
+        function decrementCount(index, reqCount) {
+            const countDisplay = document.getElementById(`counter-val-${index}`);
+            const checkbox = document.querySelector(`[data-index="${index}"]`);
+            if (!countDisplay) return;
+            
+            let parts = countDisplay.innerText.split(' / ');
+            let current = parseInt(parts[0]) || 0;
+
+            if (current > 0) {
+                current--;
+                countDisplay.innerText = `${current} / ${reqCount}`;
+                
+                if (current < reqCount && checkbox.checked) {
+                    checkbox.checked = false;
+                    updateCardState(index);
+                }
+            }
+        }
+
+        function updateCardState(index) {
+            const checkbox = document.querySelector(`[data-index="${index}"]`);
+            const card = document.getElementById(`card-${index}`);
+            const countDisplay = document.getElementById(`counter-val-${index}`);
+            const reqCount = extractRequiredCount(sabahAdhkarData[index]);
+            
+            if (checkbox.checked) {
+                card.classList.add('checked-card');
+                if (countDisplay) {
+                    countDisplay.innerText = `${reqCount} / ${reqCount}`;
+                }
+            } else {
+                card.classList.remove('checked-card');
+            }
+            calculateScore();
+        }
+
+        function calculateScore() {
+            const checkboxes = document.querySelectorAll('.dhikr-check');
+            let checkedCount = 0;
+            checkboxes.forEach(chk => {
+                if (chk.checked) checkedCount++;
+            });
+
+            const total = sabahAdhkarData.length;
+            const percentage = Math.round((checkedCount / total) * 100);
+            document.getElementById('scoreText').innerText = `${checkedCount} / ${total} (${percentage}%)`;
+        }
+
+        function saveSabahAdhkar() {
+            const checkboxes = document.querySelectorAll('.dhikr-check');
+            const dataToSave = {};
+            
+            checkboxes.forEach(chk => {
+                const index = chk.getAttribute('data-index');
+                const countDisplay = document.getElementById(`counter-val-${index}`);
+                let currentCount = 0;
+                
+                if (countDisplay) {
+                    currentCount = parseInt(countDisplay.innerText.split(' / ')[0]) || 0;
+                } else {
+                    currentCount = chk.checked ? 1 : 0;
+                }
+
+                dataToSave[index] = {
+                    checked: chk.checked,
+                    count: currentCount
+                };
+            });
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+            alert('تم حفظ أذكار الصباح وعداداتها لهذا اليوم بنجاح!');
+        }
+
+        window.onload = initPage;
+    </script>
+</body>
+</html>

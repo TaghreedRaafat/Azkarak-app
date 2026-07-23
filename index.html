@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرئيسية - Prayer Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- الهيدر والـ Navbar المنسق -->
+    <header class="main-header">
+    <h1><i class="fa-solid fa-kaaba"></i> متابع الصلاة والعبادات</h1>
+    <nav class="nav-links">
+        <a href="index.html" class="active"><i class="fa-solid fa-house"></i> الرئيسية</a>
+        <a href="daily.html"><i class="fa-solid fa-sun"></i> اليومي</a>
+        <a href="weekly.html"><i class="fa-solid fa-chart-simple"></i> الأسبوعي</a>
+        <a href="monthly.html"><i class="fa-solid fa-calendar-days"></i> الشهري</a>
+    </nav>
+</header>
+
+        <!-- كارت ملخص اليوم -->
+        <div class="dashboard-card">
+            <div class="dashboard-header">
+                <div>
+                    <h2>إنجاز اليوم 🌸</h2>
+                    <p id="currentDateText">جاري تحميل التاريخ...</p>
+                </div>
+                <div class="big-score-badge" id="todayScoreBadge">0%</div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="todayProgressBar" style="width: 0%;"></div>
+            </div>
+
+            <div class="quick-actions">
+                <a href="daily.html" class="action-btn primary">
+                    <i class="fa-solid fa-pen-to-square"></i> تسجيل عبادات اليوم
+                </a>
+            </div>
+        </div>
+<!-- <a href="https://quran.com" target="_blank" style="text-decoration: none; color: inherit;">
+    <i class="fa-solid fa-book-quran"></i> المصحف الشريف
+</a> -->
+        <!-- كروت الإحصائيات السريعة -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fa-solid fa-chart-line stat-icon"></i>
+                <div class="stat-info">
+                    <h3>معدل الأسبوع</h3>
+                    <strong id="weeklyAvgText">0%</strong>
+                </div>
+                <a href="weekly.html" class="stat-link">التفاصيل <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-calendar-check stat-icon"></i>
+                <div class="stat-info">
+                    <h3>معدل الشهر</h3>
+                    <strong id="monthlyAvgText">0%</strong>
+                </div>
+                <a href="monthly.html" class="stat-link">التفاصيل <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Link -->
+    <script src="app.js"></script>
+</body>
+</html>

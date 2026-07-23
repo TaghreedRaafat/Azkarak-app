@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سورة الملك</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Cairo', sans-serif; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #1e3a8a 100%, #0f172a 0%);
+            color: white; padding: 24px 30px; border-radius: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.15);
+            flex-wrap: wrap; gap: 15px;
+        }
+        .dashboard-title h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 5px; }
+        .dashboard-title p { font-size: 0.9rem; color: #93c5fd; font-weight: 600; margin: 0; }
+        
+        .mulk-card {
+            background-color: #ffffff; padding: 35px;
+            border-radius: 20px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0; text-align: center; margin-bottom: 25px;
+        }
+        .mulk-title {
+            font-size: 1.4rem; color: #1e3a8a; font-weight: 800; margin-bottom: 15px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .mulk-subtitle {
+            font-size: 0.95rem; color: #64748b; margin-bottom: 25px; line-height: 1.6;
+        }
+        .mulk-text {
+            font-size: 1.25rem; font-weight: 700; color: #1e293b;
+            line-height: 2.5; margin-bottom: 30px; text-align: justify;
+            max-height: 450px; overflow-y: auto; padding: 15px; background: #f8fafc;
+            border-radius: 12px; border: 1px solid #e2e8f0;
+        }
+        
+        /* تنسيق العداد الخاص بختم السورة */
+        .big-counter-box {
+            display: inline-flex; align-items: center; gap: 20px;
+            background: #f1f5f9; border: 2px solid #cbd5e1; padding: 10px 25px;
+            border-radius: 50px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        .big-counter-btn {
+            background: #1e3a8a; color: white; border: none; width: 45px; height: 45px;
+            border-radius: 50%; font-weight: bold; font-size: 1.3rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .big-counter-btn:hover { background: #0f172a; transform: scale(1.05); }
+        .big-counter-display { font-weight: 800; font-size: 1.5rem; color: #1e293b; min-width: 80px; text-align: center; }
+
+        .save-section { text-align: center; margin: 30px 0; }
+        #saveBtn {
+            background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #ffffff;
+            border: none; padding: 14px 40px; font-size: 1.1rem; font-weight: 800;
+            border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+            transition: all 0.3s ease;
+        }
+        #saveBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30, 58, 138, 0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="main-header" style="margin-bottom: 20px;">
+            <h1><i class="fa-solid fa-book-quran"></i> سورة الملك</h1>
+            <nav class="nav-links">
+                <a href="./index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="morning.html"><i class="fa-solid fa-sun"></i> الصباح</a>
+                <a href="evening.html"><i class="fa-solid fa-moon"></i> المساء</a>
+            </nav>
+        </header>
+
+        <div class="dashboard-header">
+            <div class="dashboard-title">
+                <h2><i class="fa-solid fa-shield-halved"></i> ورد سورة الملك (المنجية من عذاب القبر)</h2>
+                <p id="currentDateText">جاري تحميل التاريخ...</p>
+            </div>
+        </div>
+
+        <div class="mulk-card">
+            <div class="mulk-title">
+                <i class="fa-solid fa-star"></i> سورة الملك (تبارك الذى بيده الملك)
+            </div>
+            <p class="mulk-subtitle">سنُّة مستحبة قبل النوم كل ليلة</p>
+            
+            <div class="mulk-text">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <br>
+                تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ (1) الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ الْعَزِيزُ الْغَفُورُ (2) الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَّا تَرَى فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَل ترى مِن فُطُورٍ (3) ثُمَّ ارْجِعِ الْبَصَرَ كَرَّتَيْنِ يَنقَلِبْ إِلَيْكَ الْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ (4) وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ وَجَعَلْنَاهَا رُجُومًا لِّلشَّيَاطِينِ ۖ وَأَعْتَدْنَا لَهُمْ عَذَابَ السَّعِيرِ (5) وَلِلَّذِينَ كَفَرُوا بِرَبِّهِمْ عَذَابُ جَهَنَّمَ ۖ وَبِئْسَ الْمَصِيرُ (6) إِذَا أُلْقُوا فِيهَا سَمِعُوا لَهَا شَهِيقًا وَهِيَ تَفُورُ (7) تَكَادُ تَمَيَّزُ مِنَ الْغَيْظِ ۖ كُلَّمَا أُلْقِيَ فِيهَا فَوْجٌ سَأَلَهُمْ خَزَنَتُهْرَا أَمْ لَمْ يَأْتِكُمْ نَذِيرٌ (8) قَالُوا بَلَىٰ قَدْ جَاءَنَا نَذِيرٌ فَكَذَّبْنَا وَقُلْنَا مَا نَزَّلَ اللَّهُ مِن شَيْءٍ إِنْ أَنتُمْ إِلَّا فِي ضَلَالٍ كَبِيرٍ (9) وَقَالُوا لَوْ كُنَّا نَسْمَعُ أَوْ نَعْقِلُ مَا كُنَّا فِي أَصْحَابِ السَّعِيرِ (10) فَاعْتَرَفُوا بِذَنبِهِمْ فَسُحْقًا لِّأَصْحَابِ السَّعِيرِ (11) إِنَّ الَّذِينَ يَخْشَوْنَ رَبَّهُم بِالْغَيْبِ لَهُم مَّغْفِرَةٌ وَأَجْرٌ كَبِيرٌ (12) وَأَسِرُّوا قَوْلَكُمْ أَوِ اجْهَرُوا بِهِ ۖ إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ (13) أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ اللَّطِيفُ الْخَبِيرُ (14) هُوَ الَّذِي جَعَلَ لَكُمُ الْأَرْضَ ذَلُولًا فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِن رِّزْقِهِ ۖ وَإِلَيْهِ النُّشُورُ (15)... [يمكنك قراءة السورة كاملة والمتابعة عبر العداد أسفل الصفحة]
+            </div>
+
+            <!-- عداد تفاعلي لعدد مرات ختم سورة الملك -->
+            <div style="margin-top: 20px;">
+                <p style="font-weight: 700; color: #475569; margin-bottom: 10px;">عدد مرات ختم السورة اليوم:</p>
+                <div class="big-counter-box">
+                    <button type="button" class="big-counter-btn" onclick="decrementMulk()">-</button>
+                    <span id="mulkCountDisplay" class="big-counter-display">0</span>
+                    <button type="button" class="big-counter-btn" onclick="incrementMulk()">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="save-section">
+            <button id="saveBtn" onclick="saveMulkProgress()">حفظ التقدم</button>
+        </div>
+    </div>
+
+    <script>
+        function getTargetDateKey() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const dateParam = urlParams.get('date');
+            if (dateParam) return dateParam;
+            
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        const currentSelectedDate = getTargetDateKey();
+        const STORAGE_KEY = `surah_mulk_${currentSelectedDate}`;
+        let currentCount = 0;
+
+        function initPage() {
+            try {
+                const dateObj = new Date(currentSelectedDate);
+                const formattedDate = dateObj.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('currentDateText').innerText = `تاريخ اليوم: ${formattedDate}`;
+            } catch (e) {
+                document.getElementById('currentDateText').innerText = currentSelectedDate;
+            }
+
+            const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            if (savedData !== null) {
+                currentCount = savedData.count || 0;
+            }
+            updateDisplay();
+        }
+
+        function incrementMulk() {
+            currentCount++;
+            updateDisplay();
+        }
+
+        function decrementMulk() {
+            if (currentCount > 0) {
+                currentCount--;
+                updateDisplay();
+            }
+        }
+
+        function updateDisplay() {
+            document.getElementById('mulkCountDisplay').innerText = currentCount;
+        }
+
+        function saveMulkProgress() {
+            const dataToSave = { count: currentCount };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+            alert('تم حفظ قراءة سورة الملك لهذا اليوم بنجاح!');
+        }
+
+        window.onload = initPage;
+    </script>
+</body>
+</html>

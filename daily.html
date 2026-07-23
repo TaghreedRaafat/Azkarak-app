@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتابعة اليومية - Prayer Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="daily.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <!-- <nav class="navbar"> -->
+        <header class="main-header">
+    <h1><i class="fa-solid fa-kaaba"></i> متابع الصلاة والعبادات</h1>
+    <nav class="nav-links">
+        <a href="index.html" class="active"><i class="fa-solid fa-house"></i> الرئيسية</a>
+        <a href="daily.html"><i class="fa-solid fa-sun"></i> اليومي</a>
+        <a href="weekly.html"><i class="fa-solid fa-chart-simple"></i> الأسبوعي</a>
+        <a href="monthly.html"><i class="fa-solid fa-calendar-days"></i> الشهري</a>
+     
+    </nav>
+</header>
+        <!-- <div class="actions"> -->
+            
+        <!-- </div>
+    </nav> -->
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>ورد اليوم 🌸</h1>
+            <span id="todayDate">جاري تحميل التاريخ...</span>
+            <span>نسبة إنجاز اليوم الإجمالية</span>
+        </div>
+        <div class="hero-progress">
+            <div class="progress-circle">
+                <div class="outer">
+                    <div class="inner">
+                        <h2 id="mainProgressText">0%</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div id="mainProgressFill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 1. صلاة الفجر ================= -->
+    <section class="prayer-card" data-prayer="fajr">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-sun"></i> صلاة الفجر</h2>
+            <span class="card-percent">0%</span>
+        </div>
+        <div class="tasks">
+            <label><input type="checkbox" data-task="fard"> الفرض</label>
+            <label><input type="checkbox" data-task="sunnah"> السنة (ركعتان)</label>
+            <label><input type="checkbox" data-task="jamaah"> صلاة الجماعة</label>
+            <label><input type="checkbox" data-task="azkar"> أذكار بعد الصلاة</label>
+            <label><input type="checkbox" data-task="ayat_kursi"> قراءة آية الكرسي</label>
+        </div>
+        <div class="prayer-counters">
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>سبحان الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الحمد لله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الله أكبر</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا إله إلا الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>الصلاة على النبي ﷺ</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا حول ولا قوة إلا بالله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>أستغفر الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 2. صلاة الظهر ================= -->
+    <section class="prayer-card" data-prayer="dhuhr">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-sun"></i> صلاة الظهر</h2>
+            <span class="card-percent">0%</span>
+        </div>
+        <div class="tasks">
+            <label><input type="checkbox" data-task="fard"> الفرض</label>
+            <label><input type="checkbox" data-task="sunnah"> السنة (4 قبلها و 2 بعدها)</label>
+            <label><input type="checkbox" data-task="jamaah"> صلاة الجماعة</label>
+            <label><input type="checkbox" data-task="azkar"> أذكار بعد الصلاة</label>
+            <label><input type="checkbox" data-task="ayat_kursi"> قراءة آية الكرسي</label>
+        </div>
+        <div class="prayer-counters">
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>سبحان الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الحمد لله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الله أكبر</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا إله إلا الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>الصلاة على النبي ﷺ</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا حول ولا قوة إلا بالله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>أستغفر الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. صلاة العصر ================= -->
+    <section class="prayer-card" data-prayer="asr">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-cloud-sun"></i> صلاة العصر</h2>
+            <span class="card-percent">0%</span>
+        </div>
+        <div class="tasks">
+            <label><input type="checkbox" data-task="fard"> الفرض</label>
+            <label><input type="checkbox" data-task="jamaah"> صلاة الجماعة</label>
+            <label><input type="checkbox" data-task="azkar"> أذكار بعد الصلاة</label>
+            <label><input type="checkbox" data-task="ayat_kursi"> قراءة آية الكرسي</label>
+        </div>
+        <div class="prayer-counters">
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>سبحان الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الحمد لله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الله أكبر</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا إله إلا الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>الصلاة على النبي ﷺ</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا حول ولا قوة إلا بالله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>أستغفر الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. صلاة المغرب ================= -->
+    <section class="prayer-card" data-prayer="maghrib">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-sun-plant-wilt"></i> صلاة المغرب</h2>
+            <span class="card-percent">0%</span>
+        </div>
+        <div class="tasks">
+            <label><input type="checkbox" data-task="fard"> الفرض</label>
+            <label><input type="checkbox" data-task="sunnah"> السنة (ركعتان بعدها)</label>
+            <label><input type="checkbox" data-task="jamaah"> صلاة الجماعة</label>
+            <label><input type="checkbox" data-task="azkar"> أذكار بعد الصلاة</label>
+            <label><input type="checkbox" data-task="ayat_kursi"> قراءة آية الكرسي</label>
+        </div>
+        <div class="prayer-counters">
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>سبحان الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الحمد لله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الله أكبر</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا إله إلا الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>الصلاة على النبي ﷺ</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا حول ولا قوة إلا بالله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>أستغفر الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. صلاة العشاء ================= -->
+    <section class="prayer-card" data-prayer="isha">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-moon"></i> صلاة العشاء</h2>
+            <span class="card-percent">0%</span>
+        </div>
+        <div class="tasks">
+            <label><input type="checkbox" data-task="fard"> الفرض</label>
+            <label><input type="checkbox" data-task="sunnah"> السنة (ركعتان بعدها)</label>
+            <label><input type="checkbox" data-task="jamaah"> صلاة الجماعة</label>
+            <label><input type="checkbox" data-task="azkar"> أذكار بعد الصلاة</label>
+            <label><input type="checkbox" data-task="ayat_kursi"> قراءة آية الكرسي</label>
+        </div>
+        <div class="prayer-counters">
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>سبحان الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الحمد لله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="33">
+                <div class="tasbeeh-item-header">
+                    <span>الله أكبر</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 33
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا إله إلا الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>الصلاة على النبي ﷺ</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>لا حول ولا قوة إلا بالله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+            <div class="tasbeeh-item" data-max="100">
+                <div class="tasbeeh-item-header">
+                    <span>أستغفر الله</span>
+                    <div class="counter">
+                        <button type="button" class="btn-counter minus">-</button>
+                        <span class="count-val">0</span> / 100
+                        <button type="button" class="btn-counter plus">+</button>
+                    </div>
+                </div>
+                <div class="mini-progress"><div class="fill"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. صلاة النوافل والسنن المستحبة ================= -->
+    <section class="prayer-card" id="nawafilCard">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-star"></i> صلاة النوافل والسنن</h2>
+        </div>
+        <div class="tasks">
+            <label><input type="checkbox" id="duha"> صلاة الضحى</label>
+            <label><input type="checkbox" id="shafa_witr"> الشفع والوتر</label>
+            <label><input type="checkbox" id="qiyam"> قيام الليل</label>
+            <label><input type="checkbox" id="tahajjud"> صلاة التهجد</label>
+        </div>
+    </section>
+
+    <!-- ================= 7. الورد اليومي والقرآن ================= -->
+    <section class="prayer-card">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-book-quran"></i> الورد اليومي والقرآن الكريم</h2>
+        </div>
+        <div class="daily-links-checkboxes">
+            <div class="wird-item">
+                <label><input type="checkbox" id="morningAzkar"> أذكار الصباح</label>
+                <a href="morning.html" target="_blank"><i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+            <div class="wird-item">
+                <label><input type="checkbox" id="eveningAzkar"> أذكار المساء</label>
+                <a href="evening.html" target="_blank"><i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+            <div class="wird-item">
+                <label><input type="checkbox" id="ayatKursi"> آية الكرسي</label>
+                <a href="ayatalkursi.html" target="_blank"><i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+            <div class="wird-item">
+                <label><input type="checkbox" id="surahMulk"> سورة الملك</label>
+                <a href="surahmulk.html" target="_blank"><i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+        </div>
+        <br>
+    </section>
+    
+<!-- قسم القرآن الكريم وإنجاز الصفحات -->
+<section class="extra-section quran-section prayer-card">
+    <div class="card-header">
+        <h2>📖 ورد القرآن الكريم والتحدي اليومي</h2>
+    </div>
+
+    <div class="quran-box">
+        <div class="quran-input-group">
+            <label for="targetPages">الصفحات المستهدفة اليوم:</label>
+            <input type="number" id="targetPages" value="5" min="1" max="604">
+        </div>
+
+        <div class="quran-counter-group">
+            <span>عدد الصفحات المقروءة فعلياً:</span>
+            <div class="counter counter-controls">
+                <button type="button" id="quranMinus" class="minus">-</button>
+                <span id="readPagesCount" class="count-val">0</span>
+                <button type="button" id="quranPlus" class="plus">+</button>
+            </div>
+        </div>
+
+        <div class="quran-progress-bar">
+            <div id="quranProgressFill" class="fill"></div>
+        </div>
+        <span id="quranPercentText" class="quran-percent-text">الإنجاز: 0%</span>
+
+        <div class="quran-check">
+            <label>
+                <input type="checkbox" id="quranWird"> إتمام الورد اليومي بالكامل
+            </label>
+        </div>
+    </div>
+</section>
+             
+
+    <!-- ================= 8. الملاحظات ================= -->
+    <section class="prayer-card">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-pen-to-square"></i> ملاحظات اليوم</h2>
+        </div>
+        <textarea id="notes" placeholder="اكتب ملاحظاتك أو خواطرك اليومية هنا..."></textarea>
+    </section>
+
+    <!-- ================= زر الحفظ ================= -->
+    <div class="save-section">
+        <button id="saveBtn"><i class="fa-solid fa-floppy-disk"></i> حفظ الإنجاز اليومي</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="storage.js"></script>
+    <script src="daily.js"></script>
+</body>
+
+</html>

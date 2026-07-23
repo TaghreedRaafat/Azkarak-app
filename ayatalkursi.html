@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آية الكرسي</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Cairo', sans-serif; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #1e3a8a 100%, #0f172a 0%);
+            color: white; padding: 24px 30px; border-radius: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.15);
+            flex-wrap: wrap; gap: 15px;
+        }
+        .dashboard-title h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 5px; }
+        .dashboard-title p { font-size: 0.9rem; color: #93c5fd; font-weight: 600; margin: 0; }
+        
+        .kursi-card {
+            background-color: #ffffff; padding: 35px;
+            border-radius: 20px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0; text-align: center; margin-bottom: 25px;
+        }
+        .kursi-title {
+            font-size: 1.3rem; color: #1e3a8a; font-weight: 800; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .kursi-text {
+            font-size: 1.4rem; font-weight: 700; color: #1e293b;
+            line-height: 2.3; margin-bottom: 30px;
+        }
+        
+        /* تنسيق العداد الكبير الخاص بآية الكرسي */
+        .big-counter-box {
+            display: inline-flex; align-items: center; gap: 20px;
+            background: #f1f5f9; border: 2px solid #cbd5e1; padding: 10px 25px;
+            border-radius: 50px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        .big-counter-btn {
+            background: #1e3a8a; color: white; border: none; width: 45px; height: 45px;
+            border-radius: 50%; font-weight: bold; font-size: 1.3rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .big-counter-btn:hover { background: #0f172a; transform: scale(1.05); }
+        .big-counter-display { font-weight: 800; font-size: 1.5rem; color: #1e293b; min-width: 80px; text-align: center; }
+
+        .save-section { text-align: center; margin: 30px 0; }
+        #saveBtn {
+            background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #ffffff;
+            border: none; padding: 14px 40px; font-size: 1.1rem; font-weight: 800;
+            border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+            transition: all 0.3s ease;
+        }
+        #saveBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30, 58, 138, 0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="main-header" style="margin-bottom: 20px;">
+            <h1><i class="fa-solid fa-book-open"></i> آية الكرسي</h1>
+            <nav class="nav-links">
+                <a href="./index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="morning.html"><i class="fa-solid fa-sun"></i> الصباح</a>
+                <a href="evening.html"><i class="fa-solid fa-moon"></i> المساء</a>
+            </nav>
+        </header>
+
+        <div class="dashboard-header">
+            <div class="dashboard-title">
+                <h2><i class="fa-solid fa-shield-halved"></i> فضيلة الحفظ والورد</h2>
+                <p id="currentDateText">جاري تحميل التاريخ...</p>
+            </div>
+        </div>
+
+        <div class="kursi-card">
+            <div class="kursi-title">
+                <i class="fa-solid fa-star"></i> سورة البقرة (آية 255)
+            </div>
+            <div class="kursi-text">
+                اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ ما فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ
+            </div>
+
+            <!-- عداد تفاعلي لعدد مرات القراءة (مثلاً متاح تقرأها 1, 3 أو العدد اللي تحبه) -->
+            <div style="margin-top: 20px;">
+                <p style="font-weight: 700; color: #475569; margin-bottom: 10px;">عدد مرات القراءة اليوم:</p>
+                <div class="big-counter-box">
+                    <button type="button" class="big-counter-btn" onclick="decrementKursi()">-</button>
+                    <span id="kursiCountDisplay" class="big-counter-display">0</span>
+                    <button type="button" class="big-counter-btn" onclick="incrementKursi()">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="save-section">
+            <button id="saveBtn" onclick="saveKursiProgress()">حفظ التقدم</button>
+        </div>
+    </div>
+
+    <script>
+        function getTargetDateKey() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const dateParam = urlParams.get('date');
+            if (dateParam) return dateParam;
+            
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        const currentSelectedDate = getTargetDateKey();
+        const STORAGE_KEY = `ayat_kursi_${currentSelectedDate}`;
+        let currentCount = 0;
+
+        function initPage() {
+            try {
+                const dateObj = new Date(currentSelectedDate);
+                const formattedDate = dateObj.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('currentDateText').innerText = `تاريخ اليوم: ${formattedDate}`;
+            } catch (e) {
+                document.getElementById('currentDateText').innerText = currentSelectedDate;
+            }
+
+            // استرجاع البيانات المحفوظة لنفس اليوم
+            const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            if (savedData !== null) {
+                currentCount = savedData.count || 0;
+            }
+            updateDisplay();
+        }
+
+        function incrementKursi() {
+            currentCount++;
+            updateDisplay();
+        }
+
+        function decrementKursi() {
+            if (currentCount > 0) {
+                currentCount--;
+                updateDisplay();
+            }
+        }
+
+        function updateDisplay() {
+            document.getElementById('kursiCountDisplay').innerText = currentCount;
+        }
+
+        function saveKursiProgress() {
+            const dataToSave = { count: currentCount };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+            alert('تم حفظ قراءة آية الكرسي لهذا اليوم بنجاح!');
+        }
+
+        window.onload = initPage;
+    </script>
+</body>
+</html>

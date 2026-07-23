@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتابعة الأسبوعية - Prayer Tracker</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="weekly.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+
+ 
+      
+
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="weekly-header">
+    <!-- <h1><i class="fa-solid fa-kaaba"></i> متابع الصلاة والعبادات</h1> -->
+    <nav class="nav-links">
+        <a href="index.html" class="active"><i class="fa-solid fa-house"></i> الرئيسية</a>
+        <a href="daily.html"><i class="fa-solid fa-sun"></i> اليومي</a>
+        <a href="weekly.html"><i class="fa-solid fa-chart-simple"></i> الأسبوعي</a>
+        <a href="monthly.html"><i class="fa-solid fa-calendar-days"></i> الشهري</a>
+    </nav>
+        <div class="week-navigation">
+            <button id="prevWeekBtn" class="nav-btn"><i class="fa-solid fa-chevron-right"></i> الأسبوع السابق</button>
+            <h2 id="weekRangeText">جاري تحميل الأسبوع...</h2>
+            <button id="nextWeekBtn" class="nav-btn">الأسبوع التالي <i class="fa-solid fa-chevron-left"></i></button>
+        </div>
+        <div class="week-summary-card">
+            <span>متوسط إنجاز الأسبوع:</span>
+            <strong id="weekAverageScore">0%</strong>
+        </div>
+    </header>
+
+    <!-- DAYS GRID -->
+    <main class="weekly-container">
+        <div class="days-grid" id="daysGrid">
+            <!-- سيتم توليد كروت الأيام السبعة بالـ JavaScript -->
+        </div>
+    </main>
+
+    <script src="weekly.js"></script>
+</body>
+</html>

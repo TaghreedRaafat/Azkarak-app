@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتابعة الشهرية - Prayer Tracker</title>
+    <!-- FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts للتنسيق -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- الهيدر والتنقل -->
+        <header class="main-header">
+            <h1><i class="fa-solid fa-calendar-days"></i> المتابعة الشهرية</h1>
+            <nav class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="daily.html">اليومي</a>
+                <a href="weekly.html">الأسبوعي</a>
+                <a href="monthly.html" class="active">الشهري</a>
+            </nav>
+        </header>
+
+        <!-- كارت التحكم بالشهر -->
+        <div class="month-navigation-card">
+            <button id="prevMonthBtn" class="nav-btn">
+                <i class="fa-solid fa-chevron-right"></i> الشهر السابق
+            </button>
+            <div class="month-info">
+                <h2 id="monthTitleText">جاري التحميل...</h2>
+                <div class="month-avg-badge">
+                    <span>معدل الإنجاز الشهري:</span>
+                    <strong id="monthAverageScore">0%</strong>
+                </div>
+            </div>
+            <button id="nextMonthBtn" class="nav-btn">
+                الشهر التالي <i class="fa-solid fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <!-- شبكة أيام الشهر -->
+        <div id="monthDaysGrid" class="month-days-grid">
+            <!-- يتم توليد الأيام هنا عبر JS -->
+        </div>
+    </div>
+
+    <script src="monthly.js"></script>
+</body>
+</html>
